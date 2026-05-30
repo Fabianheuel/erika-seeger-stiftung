@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erika-Seeger-Stiftung für Tumorkranke</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:        #1e1a17;
+  --ink-mid:    #5c5048;
+  --ink-light:  #9c9088;
+  --stone:      #7a6858;
+  --sand:       #f0e8dc;
+  --sand-deep:  #e4d8c8;
+  --sand-dark:  #d4c4b0;
+  --linen:      #f8f2ea;
+  --white:      #fdfaf6;
+  --accent:     #7a5c40;
+  --accent-mid: #a07850;
+  --accent-pale:#ecdcc8;
+  --border:     rgba(30,26,23,0.09);
+  --border-mid: rgba(30,26,23,0.15);
+  --border-str: rgba(30,26,23,0.22);
+}
+
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Jost',sans-serif;
+  background:var(--linen);
+  color:var(--ink);
+  overflow-x:hidden;
+  font-weight:300;
+  line-height:1.65;
+  font-size:16px;
+}
+
+/* grain texture */
+body::after{
+  content:'';position:fixed;inset:0;z-index:998;pointer-events:none;
+  opacity:0.022;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  background-size:160px;
+}
+
+/* ── TYPOGRAPHY ── */
+.serif       { font-family:'Libre Baskerville',serif; }
+.serif-i     { font-family:'Libre Baskerville',serif; font-style:italic; }
+.jost-thin   { font-family:'Jost',sans-serif; font-weight:200; }
+.jost-light  { font-family:'Jost',sans-serif; font-weight:300; }
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(248,242,234,0.96);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border-mid);
+  transition:border-color .3s;
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3.5rem;height:62px;
+  max-width:1440px;margin:0 auto;
+}
+.nav-logo{text-decoration:none;display:flex;flex-direction:column;gap:1px;}
+.nav-logo-name{
+  font-family:'Libre Baskerville',serif;
+  font-size:0.95rem;font-weight:400;
+  color:var(--ink);letter-spacing:0.01em;
+}
+.nav-logo-sub{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.6rem;color:var(--ink-light);
+  letter-spacing:0.18em;text-transform:uppercase;
+}
+.nav-links{display:flex;gap:0;list-style:none;align-items:center;}
+.nav-links>li{position:relative;}
+.nav-links>li>a{
+  display:block;padding:0 0.85rem;height:62px;line-height:62px;
+  text-decoration:none;color:var(--ink-mid);
+  font-size:0.7rem;font-weight:300;letter-spacing:0.08em;
+  transition:color .2s;white-space:nowrap;
+}
+.nav-links>li>a:hover{color:var(--accent);}
+.nav-links>li>a.has-sub::after{content:' ▾';font-size:0.52rem;}
+.nav-dropdown{
+  display:none;position:absolute;top:62px;left:0;
+  background:var(--white);border:1px solid var(--border-mid);
+  border-top:2px solid var(--accent);min-width:215px;
+  box-shadow:0 16px 40px rgba(30,26,23,0.08);z-index:300;
+}
+.nav-links>li:hover .nav-dropdown{display:block;}
+.nav-dropdown a{
+  display:block;padding:0.6rem 1.2rem;
+  font-size:0.71rem;font-weight:300;letter-spacing:0.06em;
+  color:var(--ink-mid);text-decoration:none;
+  border-bottom:1px solid var(--border);
+  transition:background .15s,color .15s;
+}
+.nav-dropdown a:last-child{border-bottom:none;}
+.nav-dropdown a:hover{background:var(--accent-pale);color:var(--accent);}
+.nav-cta{
+  background:var(--ink)!important;color:var(--linen)!important;
+  padding:0 1.4rem!important;height:36px!important;line-height:36px!important;
+  font-size:0.68rem!important;font-weight:400!important;letter-spacing:0.12em!important;
+  margin-left:0.8rem;display:inline-flex!important;align-items:center!important;
+  transition:background .2s!important;
+}
+.nav-cta:hover{background:var(--accent)!important;}
+.hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:4px;padding:4px;}
+.hamburger span{display:block;width:20px;height:1px;background:var(--ink);transition:.3s;}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;padding-top:62px;min-height:calc(100vh - 62px);}
+.page.active{display:block;}
+
+/* ══════════════════ HOME ══════════════════ */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 400px;
+  min-height:calc(100vh - 62px);
+}
+
+/* left: all text, no image needed */
+.hero-left{
+  background:var(--sand);
+  padding:5.5rem 5rem 5rem;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+}
+/* ghost letter – the visual anchor */
+.hero-left::before{
+  content:'E';
+  position:absolute;
+  right:-0.08em;top:-0.08em;
+  font-family:'Libre Baskerville',serif;
+  font-size:32vw;font-weight:700;font-style:italic;
+  color:rgba(30,26,23,0.035);
+  line-height:1;pointer-events:none;user-select:none;
+  letter-spacing:-0.04em;
+}
+.hero-tag{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--stone);margin-bottom:2.2rem;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.hero-tag::before{content:'';width:2.5rem;height:1px;background:var(--sand-dark);}
+h1{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(2.6rem,4.2vw,4rem);
+  font-weight:400;line-height:1.12;
+  color:var(--ink);margin-bottom:1.8rem;
+  max-width:13ch;
+}
+h1 em{font-style:italic;color:var(--accent);}
+.hero-lead{
+  font-family:'Jost',sans-serif;font-weight:300;
+  font-size:0.95rem;line-height:1.9;
+  color:var(--ink-mid);max-width:500px;
+  margin-bottom:0.9rem;
+}
+.hero-quote{
+  margin:1.8rem 0 2.4rem;
+  padding-left:1.2rem;
+  border-left:1.5px solid var(--sand-dark);
+  font-family:'Libre Baskerville',serif;
+  font-style:italic;font-size:1.05rem;
+  color:var(--ink-mid);line-height:1.6;
+}
+.hero-quote cite{
+  display:block;font-family:'Jost',sans-serif;
+  font-style:normal;font-weight:200;
+  font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--ink-light);margin-top:0.6rem;
+}
+.hero-stats{
+  display:flex;gap:3rem;
+  padding-top:1.8rem;border-top:1px solid var(--border-str);
+  margin-bottom:2.2rem;
+}
+.stat-n{
+  font-family:'Libre Baskerville',serif;
+  font-size:1.75rem;font-weight:400;
+  color:var(--accent);display:block;line-height:1;
+}
+.stat-l{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.6rem;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--ink-light);
+  margin-top:0.35rem;display:block;
+}
+.btns{display:flex;gap:0.85rem;flex-wrap:wrap;}
+.btn-fill{
+  background:var(--ink);color:var(--linen);
+  padding:0.85rem 2.1rem;font-family:'Jost',sans-serif;
+  font-size:0.7rem;font-weight:400;letter-spacing:0.14em;
+  text-transform:uppercase;border:none;cursor:pointer;
+  display:inline-block;text-decoration:none;
+  transition:background .2s;
+}
+.btn-fill:hover{background:var(--accent);}
+.btn-line{
+  border:1px solid var(--border-str);color:var(--ink);
+  padding:0.85rem 2.1rem;font-family:'Jost',sans-serif;
+  font-size:0.7rem;font-weight:300;letter-spacing:0.12em;
+  text-transform:uppercase;background:none;cursor:pointer;
+  display:inline-block;text-decoration:none;
+  transition:border-color .2s,color .2s;
+}
+.btn-line:hover{border-color:var(--accent);color:var(--accent);}
+
+/* right sidebar: pure tonal panel */
+.hero-right{
+  background:var(--ink);
+  display:flex;flex-direction:column;
+  padding:4rem 2.8rem;
+  justify-content:space-between;
+}
+.hr-label{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:rgba(255,255,255,0.22);margin-bottom:1.8rem;
+}
+.hr-quote{
+  font-family:'Libre Baskerville',serif;
+  font-style:italic;font-size:1.3rem;font-weight:400;
+  color:rgba(255,255,255,0.82);line-height:1.55;
+  margin-bottom:0.8rem;
+}
+.hr-cite{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:rgba(255,255,255,0.28);
+}
+/* optional single photo slot */
+.hr-img{
+  width:100%;aspect-ratio:4/3;
+  background:var(--accent);
+  margin-top:2.4rem;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.hr-img img{width:100%;height:100%;object-fit:cover;opacity:0.6;mix-blend-mode:multiply;}
+.hr-img-ph{
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  color:rgba(255,255,255,0.28);
+}
+.hr-img-ph svg{width:28px;height:28px;opacity:0.6;}
+.hr-img-ph span{font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:200;}
+.hr-bottom{
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding-top:1.6rem;margin-top:2rem;
+}
+.hr-year{
+  font-family:'Libre Baskerville',serif;
+  font-size:4.5rem;font-weight:400;
+  color:rgba(255,255,255,0.05);line-height:1;display:block;
+}
+.hr-since{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.2);display:block;margin-top:0.2rem;
+}
+
+/* ══════════════════ INNER PAGES ══════════════════ */
+.pg-header{
+  background:var(--sand);
+  padding:3.5rem 3.5rem 2.8rem;
+  border-bottom:1px solid var(--border-mid);
+}
+.crumb{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.6rem;color:var(--ink-light);
+  letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:0.8rem;
+}
+.crumb span{color:var(--accent);}
+.pg-header h2{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(1.9rem,3.2vw,2.8rem);
+  font-weight:400;color:var(--ink);line-height:1.15;
+}
+.pg-header h2 em{font-style:italic;color:var(--accent);}
+.pg-body{padding:3rem 3.5rem;max-width:1100px;}
+
+/* body text */
+.pg-body p{
+  font-family:'Jost',sans-serif;font-weight:300;
+  font-size:0.95rem;line-height:1.9;
+  color:var(--ink-mid);margin-bottom:1.1rem;max-width:680px;
+}
+.pg-body h3{
+  font-family:'Libre Baskerville',serif;
+  font-size:1.5rem;font-weight:400;color:var(--ink);
+  margin:2.6rem 0 0.9rem;
+}
+.pg-body h3 em{font-style:italic;color:var(--accent);}
+.pg-body h4{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--accent);margin:1.8rem 0 0.6rem;
+}
+
+/* section label inside pages */
+.sec-tag{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--ink-light);margin-bottom:0.6rem;
+  display:flex;align-items:center;gap:0.7rem;
+}
+.sec-tag::before{content:'';width:1.8rem;height:1px;background:var(--sand-dark);}
+
+/* pullquote */
+.pull{
+  margin:2.4rem 0;padding:1.8rem 2.2rem;
+  background:var(--sand);
+  border-left:2px solid var(--sand-dark);
+  position:relative;
+}
+.pull::before{
+  content:'\201C';
+  font-family:'Libre Baskerville',serif;
+  font-size:5rem;font-weight:400;
+  color:var(--sand-dark);
+  position:absolute;top:-0.8rem;left:1.4rem;
+  line-height:1;
+}
+.pull p{
+  font-family:'Libre Baskerville',serif!important;
+  font-style:italic;font-size:1.1rem!important;
+  color:var(--ink)!important;line-height:1.65!important;
+  max-width:none!important;margin:0!important;
+  position:relative;z-index:1;
+}
+.pull cite{
+  display:block;font-style:normal;
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--ink-light);margin-top:0.7rem;
+}
+
+/* numbers row */
+.num-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--border-mid);margin:2.2rem 0;
+}
+.num-item{
+  padding:2rem 1.5rem;text-align:center;
+  border-right:1px solid var(--border-mid);
+}
+.num-item:last-child{border-right:none;}
+.num-n{
+  font-family:'Libre Baskerville',serif;
+  font-size:2.4rem;font-weight:400;color:var(--accent);
+  display:block;line-height:1;
+}
+.num-l{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--ink-light);margin-top:0.4rem;display:block;
+}
+
+/* two-col */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+
+/* photo slot for inner pages (optional) */
+.photo-slot{
+  background:var(--sand-deep);
+  aspect-ratio:3/4;
+  border-bottom:2px solid var(--accent-pale);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:0.5rem;
+  color:var(--ink-light);
+}
+.photo-slot svg{width:28px;height:28px;opacity:0.35;}
+.photo-slot span{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:200;opacity:0.5;}
+
+/* person cards */
+.person{
+  padding:1.3rem 1.5rem;
+  background:var(--sand);
+  border-bottom:1.5px solid var(--sand-dark);
+  margin-bottom:0.75rem;
+}
+.person-name{
+  font-family:'Libre Baskerville',serif;
+  font-size:1.05rem;font-weight:400;color:var(--ink);margin-bottom:0.15rem;
+}
+.person-role{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);
+}
+.person-note{
+  font-family:'Jost',sans-serif;font-weight:300;
+  font-size:0.78rem;color:var(--ink-light);margin-top:0.4rem;line-height:1.55;
+}
+.organ-head{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--ink-light);padding-bottom:0.6rem;
+  border-bottom:1px solid var(--border-mid);margin-bottom:0.9rem;
+}
+.organ-note{
+  font-family:'Jost',sans-serif;font-weight:300;font-style:italic;
+  font-size:0.82rem;color:var(--ink-mid);margin-top:0.9rem;
+  padding:1rem 1.2rem;background:var(--accent-pale);line-height:1.65;
+}
+
+/* project list */
+.proj{
+  display:grid;grid-template-columns:2.2rem 1fr;gap:1.5rem;
+  padding:1.6rem 0;border-top:1px solid var(--border);
+  align-items:start;
+}
+.proj:first-of-type{border-top:none;padding-top:0;}
+.proj-num{
+  font-family:'Libre Baskerville',serif;
+  font-size:1rem;font-weight:400;color:var(--sand-dark);padding-top:0.15rem;
+}
+.proj-tag{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:0.3rem;
+}
+.proj h4{
+  font-family:'Libre Baskerville',serif;
+  font-size:1.05rem;font-weight:400;color:var(--ink);margin-bottom:0.4rem;
+}
+.proj p{font-size:0.88rem!important;max-width:none!important;margin-bottom:0!important;}
+.proj a{color:var(--accent);text-decoration:none;font-size:0.82rem;}
+
+/* cards grid */
+.cards-g{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border-mid);margin:2rem 0;
+}
+.card{
+  background:var(--white);padding:1.7rem;cursor:pointer;
+  border-bottom:2px solid transparent;
+  transition:background .2s,border-color .2s;
+}
+.card:hover{background:var(--sand);border-bottom-color:var(--accent);}
+.card-tag{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--ink-light);margin-bottom:0.75rem;
+}
+.card h4{
+  font-family:'Libre Baskerville',serif;
+  font-size:1.05rem;font-weight:400;color:var(--ink);margin-bottom:0.5rem;
+}
+.card p{
+  font-family:'Jost',sans-serif;font-weight:300;
+  font-size:0.82rem;color:var(--ink-mid);line-height:1.7;margin:0;
+}
+.card-link{
+  display:inline-block;margin-top:0.8rem;
+  font-family:'Jost',sans-serif;font-weight:300;
+  font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);
+}
+
+/* tax grid */
+.tax-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-mid);margin:1.5rem 0;}
+.tax{background:var(--white);padding:1.5rem;}
+.tax-type{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:0.4rem;
+}
+.tax h4{font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:400;color:var(--ink);margin-bottom:0.5rem;}
+.tax p{font-family:'Jost',sans-serif;font-weight:300;font-size:0.8rem;color:var(--ink-mid);line-height:1.65;margin:0;}
+
+/* ══ SPENDEN PAGE ══ */
+.sp-banner{
+  background:var(--sand-deep);
+  padding:4.5rem 3.5rem;
+  border-bottom:1px solid var(--border-mid);
+}
+.sp-banner h2{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:400;color:var(--ink);line-height:1.2;margin-bottom:1rem;
+}
+.sp-banner h2 em{font-style:italic;color:var(--accent);}
+.sp-banner p{
+  font-family:'Jost',sans-serif;font-weight:300;
+  font-size:0.95rem;color:var(--ink-mid);
+  max-width:560px;line-height:1.85;margin-bottom:0.7rem;
+}
+.sp-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--border-mid);
+}
+.sp-box{background:var(--white);padding:2.2rem 3.5rem;}
+.sp-box h3{
+  font-family:'Libre Baskerville',serif;
+  font-size:1.4rem;font-weight:400;color:var(--ink);margin-bottom:1rem;
+}
+.sp-box p{
+  font-family:'Jost',sans-serif;font-weight:300;
+  font-size:0.88rem;color:var(--ink-mid);line-height:1.8;margin-bottom:0.7rem;
+}
+.iban{
+  font-family:'Libre Baskerville',serif;
+  font-size:1.25rem;letter-spacing:0.06em;color:var(--ink);
+  display:block;margin:0.9rem 0 0.25rem;
+}
+.bic{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.7rem;color:var(--ink-light);
+  letter-spacing:0.06em;margin-bottom:1.2rem;display:block;
+}
+.contact-block{border:1px solid var(--border-mid);padding:1.3rem;background:var(--linen);}
+.cr{display:flex;gap:0.7rem;align-items:flex-start;margin-bottom:0.65rem;font-family:'Jost',sans-serif;font-weight:300;font-size:0.87rem;color:var(--ink-mid);}
+.cr svg{width:15px;height:15px;color:var(--accent);flex-shrink:0;margin-top:3px;}
+.cr:last-child{margin-bottom:0;}
+.cr a{color:var(--accent);text-decoration:none;}
+.dl-row{display:flex;gap:0.7rem;flex-wrap:wrap;margin-top:1.2rem;}
+.dl-btn{
+  display:inline-flex;align-items:center;gap:0.45rem;
+  padding:0.6rem 1.1rem;border:1px solid var(--border-mid);
+  background:var(--white);color:var(--ink-mid);
+  font-family:'Jost',sans-serif;font-size:0.7rem;font-weight:300;
+  letter-spacing:0.06em;text-decoration:none;
+  transition:border-color .2s,color .2s;cursor:pointer;
+}
+.dl-btn:hover{border-color:var(--accent);color:var(--accent);}
+.dl-btn svg{width:13px;height:13px;}
+
+/* ══ CONTACT FORM ══ */
+.kontakt-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border-mid);}
+.kl{background:var(--sand);padding:3rem 3.5rem;}
+.kr{background:var(--white);padding:3rem 3.5rem;}
+.fr{margin-bottom:1.1rem;}
+.fr label{
+  display:block;font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--ink-light);margin-bottom:0.45rem;
+}
+.fr input,.fr textarea{
+  width:100%;padding:0.72rem 1rem;
+  border:1px solid var(--border-str);background:var(--white);
+  font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:300;
+  color:var(--ink);outline:none;transition:border-color .2s;
+}
+.fr input:focus,.fr textarea:focus{border-color:var(--accent);}
+.fr textarea{height:110px;resize:vertical;}
+.fr-2{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;}
+
+/* ══ PRESS ══ */
+.article{max-width:800px;}
+.art-meta{display:flex;gap:1rem;align-items:center;margin-bottom:1.4rem;flex-wrap:wrap;}
+.art-tag{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--accent);
+}
+.art-date{font-family:'Jost',sans-serif;font-weight:200;font-size:0.7rem;color:var(--ink-light);}
+.article h3{
+  font-family:'Libre Baskerville',serif;
+  font-size:1.8rem;font-weight:400;color:var(--ink);
+  margin-bottom:1.2rem;line-height:1.22;
+}
+.art-byline{
+  font-family:'Jost',sans-serif;font-weight:200;
+  font-size:0.62rem;color:var(--ink-light);letter-spacing:0.08em;
+  text-transform:uppercase;border-top:1px solid var(--border);
+  padding-top:0.9rem;margin-top:1.5rem;
+}
+.press-note{
+  margin-top:2rem;max-width:800px;
+  padding:1.3rem 1.8rem;
+  background:var(--sand);border:1px solid var(--border-mid);
+}
+.press-note p{font-size:0.82rem;margin:0;max-width:none;}
+
+/* ══ FOOTER ══ */
+footer{
+  background:var(--ink);
+  padding:2rem 3.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.f-logo{
+  font-family:'Libre Baskerville',serif;
+  font-size:0.88rem;color:rgba(255,255,255,0.5);font-weight:400;
+}
+.f-links{display:flex;gap:2rem;flex-wrap:wrap;}
+.f-links a{
+  font-family:'Jost',sans-serif;font-weight:200;
+  color:rgba(255,255,255,0.25);font-size:0.68rem;
+  letter-spacing:0.06em;text-decoration:none;transition:color .2s;
+}
+.f-links a:hover{color:rgba(255,255,255,0.6);}
+.f-copy{font-family:'Jost',sans-serif;font-weight:200;font-size:0.65rem;color:rgba(255,255,255,0.2);}
+
+/* ══ ANIMATIONS ══ */
+.fade{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;}
+.fade.in{opacity:1;transform:none;}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1000px){
+  .nav-inner{padding:0 1.5rem;}
+  .nav-links{
+    display:none;position:fixed;top:62px;left:0;right:0;
+    background:var(--white);flex-direction:column;
+    padding:0.5rem 0;z-index:250;
+    border-bottom:1px solid var(--border-mid);
+    max-height:80vh;overflow-y:auto;
+  }
+  .nav-links.open{display:flex;}
+  .nav-links>li>a{height:auto;line-height:1;padding:0.75rem 1.5rem;border-bottom:1px solid var(--border);}
+  .nav-dropdown{position:static;box-shadow:none;border:none;border-top:none;display:none;}
+  .nav-links>li.open .nav-dropdown{display:block;}
+  .hamburger{display:flex;}
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left{padding:3rem 1.5rem;}
+  .pg-header,.pg-body{padding-left:1.5rem;padding-right:1.5rem;}
+  .cards-g{grid-template-columns:1fr;}
+  .two-col{grid-template-columns:1fr;gap:2rem;}
+  .sp-grid{grid-template-columns:1fr;}
+  .sp-box{padding:2rem 1.5rem;}
+  .sp-banner{padding:3rem 1.5rem;}
+  .tax-g{grid-template-columns:1fr;}
+  .num-row{grid-template-columns:1fr;}
+  .num-item{border-right:none;border-bottom:1px solid var(--border-mid);}
+  .num-item:last-child{border-bottom:none;}
+  .kontakt-wrap{grid-template-columns:1fr;}
+  .kl,.kr{padding:2rem 1.5rem;}
+  footer{flex-direction:column;text-align:center;padding:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="show('home');return false;">
+      <span class="nav-logo-name">Erika-Seeger-Stiftung</span>
+      <span class="nav-logo-sub">für Tumorkranke · Reutlingen</span>
+    </a>
+    <ul class="nav-links" id="nl">
+      <li><a href="#" onclick="show('home');return false;">Home</a></li>
+      <li>
+        <a href="#" class="has-sub" onclick="show('erika');return false;">Erika Seeger</a>
+        <div class="nav-dropdown">
+          <a href="#" onclick="show('erika');return false;">Biografie</a>
+          <a href="#" onclick="show('stvermoegen');return false;">Das Stiftungsvermögen</a>
+          <a href="#" onclick="show('ziele');return false;">Ziele &amp; Aufgaben</a>
+        </div>
+      </li>
+      <li><a href="#" onclick="show('organisation');return false;">Organisation</a></li>
+      <li>
+        <a href="#" class="has-sub" onclick="show('waswirtun');return false;">Was wir tun</a>
+        <div class="nav-dropdown">
+          <a href="#" onclick="show('waswirtun');return false;">Übersicht</a>
+          <a href="#" onclick="show('palliativ');return false;">Erika-Seeger-Palliativstation</a>
+          <a href="#" onclick="show('chemo');return false;">Chemoambulanz</a>
+          <a href="#" onclick="show('onko');return false;">Onko-Walking / Wandern</a>
+          <a href="#" onclick="show('psycho');return false;">Psychologische Unterstützung</a>
+          <a href="#" onclick="show('fortbild');return false;">Fort- und Weiterbildung</a>
+          <a href="#" onclick="show('geraete');return false;">Medizinische Geräte</a>
+        </div>
+      </li>
+      <li><a href="#" onclick="show('spenden');return false;">Helfen Sie mit</a></li>
+      <li><a href="#" onclick="show('bedeutung');return false;">Bedeutung von Stiftungen</a></li>
+      <li><a href="#" onclick="show('foerderer');return false;">Möglichkeiten für Förderer</a></li>
+      <li><a href="#" onclick="show('presse');return false;">Aktuelles / Presse</a></li>
+      <li><a href="#" class="nav-cta" onclick="show('spenden');return false;">Jetzt spenden</a></li>
+    </ul>
+    <button class="hamburger" id="hbg" aria-label="Menü öffnen">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════
+     HOME
+═══════════════════════════════ -->
+<div class="page active" id="p-home">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Gegründet 1. Juli 1991 · Reutlingen</div>
+      <h1>Für Menschen in der <em>schwierigsten Zeit</em> ihres Lebens</h1>
+      <p class="hero-lead">Die Erika-Seeger-Stiftung für Tumorkranke im Klinikum am Steinenberg hat das Ziel, die finanzielle, soziale und medizinische Situation tumorkranker Patienten zu verbessern.</p>
+      <p class="hero-lead">Die Stiftung wurde von Erika Seeger mit einem Grundstockvermögen von ca. 2 Millionen DM ausgestattet und hat seit ihrem Bestehen deutlich mehr als eine Million Euro für Projekte ausgeschüttet. Durch Zustiftungen hat sich das Grundstockvermögen erfreulich erhöht.</p>
+      <div class="hero-quote">
+        „Was nicht zur Tat wird, hat keinen Wert!"
+        <cite>Gustav Werner · Pfarrer und Gründer der Gustav-Werner-Stiftung, heute Bruderhaus Diakonie</cite>
+      </div>
+      <div class="hero-stats">
+        <div><span class="stat-n">1991</span><span class="stat-l">Gründungsjahr</span></div>
+        <div><span class="stat-n">&gt;1 Mio. €</span><span class="stat-l">Ausgeschüttet</span></div>
+        <div><span class="stat-n">100%</span><span class="stat-l">Gemeinnützig</span></div>
+      </div>
+      <div class="btns">
+        <button class="btn-fill" onclick="show('waswirtun')">Unsere Arbeit</button>
+        <button class="btn-line" onclick="show('spenden')">Spenden &amp; Helfen</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div>
+        <div class="hr-label">Leitgedanke der Stiftung</div>
+        <div class="hr-quote">„Was nicht zur Tat wird, hat keinen Wert."</div>
+        <div class="hr-cite">Gustav Werner</div>
+        <div class="hr-img">
+          <div class="hr-img-ph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Foto · optional</span>
+          </div>
+        </div>
+      </div>
+      <div class="hr-bottom">
+        <span class="hr-year">1991</span>
+        <span class="hr-since">Über 30 Jahre für Menschen da</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     ERIKA SEEGER
+═══════════════════════════════ -->
+<div class="page" id="p-erika">
+  <div class="pg-header">
+    <div class="crumb">Home &rsaquo; <span>Erika Seeger</span></div>
+    <h2>Erika Seeger — <em>Die Gründerin</em></h2>
+  </div>
+  <div class="pg-body">
+    <div class="two-col fade">
+      <div>
+        <div class="sec-tag">Biografie</div>
+        <h3>* 20. November 1914 &nbsp; &dagger; 8. Januar 1991</h3>
+        <p>Erika Seeger, am 20. November 1914 in Reutlingen geboren und Inhaberin einer Drogerie in der Wilhelmstraße, lebte bescheiden und zurückgezogen. Sie machte von sich wenig Aufhebens und konnte durch ein arbeitsreiches und schwäbisch sparsames Leben ein Vermögen ansammeln, mit dem sie Menschen in Not helfen wollte.</p>
+        <p>Ende der 80er Jahre erkrankte sie selbst an Krebs und war weder durch Operation noch durch Chemotherapie zu heilen. Ihre letzten Tage verbrachte sie betreut und umsorgt von Ärzten und Schwestern im Klinikum am Steinenberg.</p>
+        <p>Zuvor schon hatte sie in ihrem Testament festgelegt, dass mit ihrem Vermögen die finanzielle, soziale und medizinische Situation tumorkranker Patienten verbessert werden soll. Die Sorge für das Gemeinwohl könne man nicht allein den Krankenkassen oder dem Staat überantworten — dies war ihre Grundüberzeugung.</p>
+        <p>Die juristischen Voraussetzungen leitete sie noch gemeinsam mit ihrem Notar in die Wege. Kurze Zeit später, am 8. Januar 1991, verstarb sie.</p>
+      </div>
+      <div class="photo-slot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Foto · optional</span>
+      </div>
+    </div>
+    <div class="fade" style="margin-top:2.5rem;">
+      <h3>Die Grabstele — <em>Hoffnungszeichen und Mahnmal</em></h3>
+      <p>Ihre Grabstele wurde vom international renommierten, in Pliezhausen lebenden Kunstschmied Paul Zimmermann gestaltet. Sie zeigt eine dunkle, kreisförmige Scheibe, die von zwei vertikalen Linien durchbrochen wird.</p>
+      <div class="pull">
+        <p>Die Stele soll uns ein Zeichen sein, dass auch in den dunkelsten Momenten unseres Lebens sich ein Spalt öffnen kann, durch den Licht und Hoffnung in unser Leben fällt.</p>
+      </div>
+      <p>Sie will aber auch dazu auffordern — gemäß der Devise von Gustav Werner — zu handeln und Verantwortung für das Gemeinwohl zu übernehmen. Die Grabstele, die inzwischen im Patientengarten des Klinikums steht, ist beides: Hoffnungszeichen in der Not und Mahnmal zur Solidarität.</p>
+    </div>
+    <div class="btns fade" style="margin-top:2rem;">
+      <button class="btn-fill" onclick="show('stvermoegen')">Das Stiftungsvermögen</button>
+      <button class="btn-line" onclick="show('ziele')">Ziele &amp; Aufgaben</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     STIFTUNGSVERMÖGEN
+═══════════════════════════════ -->
+<div class="page" id="p-stvermoegen">
+  <div class="pg-header">
+    <div class="crumb">Home &rsaquo; Erika Seeger &rsaquo; <span>Das Stiftungsvermögen</span></div>
+    <h2>Das <em>Stiftungsvermögen</em></h2>
+  </div>
+  <div class="pg-body fade">
+    <p>Das Stiftungskapital betrug zunächst 1,9 Millionen Mark. Durch Spenden und Zustiftungen ist es mittlerweile auf über 1 Million Euro angewachsen. Das Geld ist langfristig und sicher angelegt.</p>
+    <p>Die Zuwendungen zur Erfüllung des Stiftungszweckes werden ausschließlich aus den Erträgen des Vermögens und aus Spenden an die Stiftung finanziert. Das Grundstockvermögen selbst bleibt unangetastet.</p>
+    <div class="num-row">
+      <div class="num-item"><span class="num-n">1,9 Mio.</span><span class="num-l">Gründungskapital (DM)</span></div>
+      <div class="num-item"><span class="num-n">&gt;1 Mio. €</span><span class="num-l">Heutiges Kapital</span></div>
+      <div class="num-item"><span class="num-n">&gt;1 Mio. €</span><span class="num-l">Für Projekte ausgeschüttet</span></div>
+    </div>
+    <div class="pull">
+      <p>Eine zukunftsorientierte und dauerhafte Zweckerfüllung steht im Vordergrund. Dies bedeutet vor allem auch den Erhalt des Stiftungsvermögens und damit die Bewahrung der Leistungskraft der Stiftung.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     ZIELE & AUFGABEN
+═══════════════════════════════ -->
+<div class="page" id="p-ziele">
+  <div class="pg-header">
+    <div class="crumb">Home &rsaquo; Erika Seeger &rsaquo; <span>Ziele &amp; Aufgaben</span></div>
+    <h2>Ziele und <em>Aufgaben der Stiftung</em></h2>
+  </div>
+  <div class="pg-body fade">
+    <p>Die Ziele und Aufgaben der Stiftung legte Erika Seeger in ihrem Testament fest: Verbessert werden soll die finanzielle, soziale und medizinische Situation tumorkranker Patienten des Klinikums am Steinenberg in Reutlingen.</p>
+    <p>Die Erika-Seeger-Stiftung für Tumorkranke ist eine rechtsfähige Stiftung des bürgerlichen Rechts. Am 1. Juli 1991 genehmigte das Regierungs-Präsidium Tübingen als zuständige Stiftungsbehörde die Satzung.</p>
+    <div class="pull">
+      <p>Da die Stiftung auf sozialem, medizinischem und wissenschaftlichem Gebiet dem Gemeinwohl dient, wurde sie vom Finanzamt als gemeinnützig anerkannt. Spenden sind daher im Rahmen der gesetzlichen Höchstbeträge als Sonderausgaben steuerlich abzugsfähig.</p>
+    </div>
+    <div class="btns" style="margin-top:1.5rem;">
+      <button class="btn-fill" onclick="show('spenden')">Jetzt spenden</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     ORGANISATION
+═══════════════════════════════ -->
+<div class="page" id="p-organisation">
+  <div class="pg-header">
+    <div class="crumb">Home &rsaquo; <span>Organisation</span></div>
+    <h2>Die <em>Stiftungsorganisation</em></h2>
+  </div>
+  <div class="pg-body">
+    <p class="fade">Die Organe der Stiftung sind der Vorstand und der Stiftungsrat. Alle Aufgaben werden vollständig ehrenamtlich wahrgenommen — Vorstand und Stiftungsräte verzichten auf jegliche Aufwandsentschädigung.</p>
+    <div class="two-col fade" style="margin-top:2rem;">
+      <div>
+        <div class="organ-head">Vorstand</div>
+        <div class="person">
+          <div class="person-name">Friedrich Reisser</div>
+          <div class="person-role">Notar · Vorstandsvorsitzender</div>
+        </div>
+        <div class="person">
+          <div class="person-name">Ulrike Härter</div>
+          <div class="person-role">2. Vorsitzende</div>
+        </div>
+      </div>
+      <div>
+        <div class="organ-head">Stiftungsrat</div>
+        <div class="person">
+          <div class="person-name">Prof. Dr. Bernd Braun</div>
+          <div class="person-role">ehem. Chefarzt der Medizinischen Klinik I</div>
+          <div class="person-note">Testamentarisch von Erika Seeger als ständiges Mitglied auf Lebenszeit eingesetzt</div>
+        </div>
+        <div class="person">
+          <div class="person-name">Pfarrer Michael Hägele</div>
+          <div class="person-role">Krankenhausseelsorge</div>
+          <div class="person-note">Ein Mitglied aus dem Team der Krankenhausseelsorge</div>
+        </div>
+        <div class="person">
+          <div class="person-name">Prof. Dr. Friedrich Pühringer</div>
+          <div class="person-role">Ärztlicher Direktor des Klinikums</div>
+          <div class="person-note">Der jeweilige Ärztliche Direktor ist Mitglied kraft Amtes</div>
+        </div>
+        <div class="organ-note">Alle Mitglieder arbeiten vollständig ehrenamtlich und sind dem Stiftungszweck in allen Entscheidungen verpflichtet.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     WAS WIR TUN
+═══════════════════════════════ -->
+<div class="page" id="p-waswirtun">
+  <div class="pg-header">
+    <div class="crumb">Home &rsaquo; <span>Was wir tun</span></div>
+    <h2>Was wir <em>tun</em></h2>
+  </div>
+  <div class="pg-body">
+    <div class="fade">
+      <p>Erika Seeger wollte mit ihrer Stiftung die medizinische Diagnostik und Behandlung verbessern und dazu beitragen, dass Patienten, Angehörige und Pflegende unterstützt werden. Es wird darauf geachtet, Balance zu halten zwischen Apparatemedizin einerseits und mitmenschlicher Heilkunde andererseits.</p>
+      <p>Mit den bislang vergebenen Zuwendungen von deutlich über 1 Million Euro schuf die Stiftung Voraussetzungen für modernste diagnostische und therapeutische Verfahren in der Onkologie.</p>
+    </div>
+    <div class="cards-g fade">
+      <div class="card" onclick="show('palliativ')">
+        <div class="card-tag">2014 · 70.000 € Förderung</div>
+        <h4>Erika-Seeger-Palliativstation</h4>
+        <p>Wohnliche Atmosphäre für acht Patienten — Wohnzimmer, Küche, persönliche Begleitung.</p>
+        <span class="card-link">Mehr erfahren →</span>
+      </div>
+      <div class="card" onclick="show('chemo')">
+        <div class="card-tag">Projekt 2016</div>
+        <h4>Chemoambulanz</h4>
+        <p>Räumliche Neugestaltung mit bequemen Liegesesseln und modernem Mobiliar.</p>
+        <span class="card-link">Mehr erfahren →</span>
+      </div>
+      <div class="card" onclick="show('onko')">
+        <div class="card-tag">Jährlich</div>
+        <h4>Onko-Walking / Wandern</h4>
+        <p>Resilienzsteigernde Aktivitäten für Krebspatientinnen in Kooperation mit dem DAV.</p>
+        <span class="card-link">Mehr erfahren →</span>
+      </div>
+      <div class="card" onclick="show('psycho')">
+        <div class="card-tag">Seit 1999</div>
+        <h4>Psychologische Unterstützung</h4>
+        <p>1,5 psychologische Fachkräfte, Musik- und Gestalttherapeuten für Patienten und Angehörige.</p>
+        <span class="card-link">Mehr erfahren →</span>
+      </div>
+      <div class="card" onclick="show('fortbild')">
+        <div class="card-tag">Fortbildung</div>
+        <h4>Fort- und Weiterbildung</h4>
+        <p>Onkologische Fachweiterbildung für Pflegekräfte — unbürokratisch finanziert und organisiert.</p>
+        <span class="card-link">Mehr erfahren →</span>
+      </div>
+      <div class="card" onclick="show('geraete')">
+        <div class="card-tag">Medizintechnik</div>
+        <h4>Medizinische Geräte</h4>
+        <p>Endo-Sonographie, Ultraschall-Farbdoppler, Video-Endoskopieeinheit und mehr.</p>
+        <span class="card-link">Mehr erfahren →</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PALLIATIV ═══ -->
+<div class="page" id="p-palliativ">
+  <div class="pg-header">
+    <div class="crumb">Home &rsaquo; Was wir tun &rsaquo; <span>Erika-Seeger-Palliativstation</span></div>
+    <h2>Erika-Seeger-<em>Palliativstation</em></h2>
+  </div>
+  <div class="pg-body fade">
+    <div class="proj">
+      <div class="proj-num">01</div>
+      <div>
+        <div class="proj-tag">2014 · 70.000 € Förderung</div>
+        <h4>Erika-Seeger-Palliativstation</h4>
+        <p>Die Ausstattung der 2014 in Betrieb genommenen Palliativstation im Klinikum am Steinenberg wurde von der Erika-Seeger-Stiftung mit 70.000 € bezuschusst, so dass eine angenehme und wohnliche Atmosphäre für acht Patienten geschaffen werden konnte.</p>
+      </div>
+    </div>
+    <p>Die Station trägt den Namen von Erika Seeger und verfügt neben den Patientenzimmern über ein Wohnzimmer für Begegnungen zwischen Patienten, Angehörigen und Mitarbeitenden sowie eine Küche.</p>
+    <div class="btns" style="margin-top:2rem;"><button class="btn-line" onclick="show('waswirtun')">← Zurück zur Übersicht</button></div>
+  </div>
+</div>
+
+<!-- ═══ CHEMO ═══ -->
+<div class="page" id="p-chemo">
+  <div class="pg-header">
+    <div class="crumb">Home &rsaquo; Was wir tun &rsaquo; <span>Chemoambulanz</span></div>
+    <h2>Die <em>Chemoambulanz</em></h2>
+  </div>
+  <div class="pg-body fade">
+    <div class="proj">
+      <div class="proj-num">02</div>
+      <div>
+        <div class="proj-tag">Projekt 2016</div>
+        <h4>Neugestaltung der Chemoambulanz</h4>
+        <p>Räumliche Neugestaltung der Chemoambulanz und Ausstattung mit bequemen Liegesesseln und modernem Mobiliar — für eine deutlich angenehmere Behandlungsatmosphäre.</p>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:2rem;"><button class="btn-line" onclick="show('waswirtun')">← Zurück zur Übersicht</button></div>
+  </div>
+</div>
+
+<!-- ═══ ONKO ═══ -->
+<div class="page" id="p-onko">
+  <div class="pg-header">
+    <div class="crumb">Home &rsaquo; Was wir tun &rsaquo; <span>Onko-Walking / Wandern</span></div>
+    <h2>Onko-Walking &amp; <em>Wandern nach Brustkrebs</em></h2>
+  </div>
+  <div class="pg-body fade">
+    <p>Mit finanzieller Unterstützung durch die Stiftung werden seit Jahren resilienzsteigernde Aktivitäten wie „Onko-Walking" und „Wandern nach Brustkrebs" angeboten. Dadurch wird ein Beitrag zur besseren Verarbeitung einer Krebs-Erkrankung und zur ganzheitlichen Stärkung der Abwehrkräfte geleistet.</p>
+    <div class="proj">
+      <div class="proj-num">03</div>
+      <div>
+        <div class="proj-tag">Kooperation · Jährlich</div>
+        <h4>Wanderwochenende nach Brustkrebs</h4>
+        <p>In Kooperation mit dem Deutschen Alpenverein Reutlingen bietet das Brustzentrum alljährlich ein Wanderwochenende an, das sich speziell an Frauen nach einer Krebserkrankung richtet.</p>
+        <p style="margin-top:0.5rem;">Weitere Infos: <a href="mailto:negwer_m@klin-rt.de">Dr. med. Martina Negwer · Tel. 200-3980 · negwer_m@klin-rt.de</a></p>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:2rem;"><button class="btn-line" onclick="show('waswirtun')">← Zurück zur Übersicht</button></div>
+  </div>
+</div>
+
+<!-- ═══ PSYCHOLOGIE ═══ -->
+<div class="page" id="p-psycho">
+  <div class="pg-header">
+    <div class="crumb">Home &rsaquo; Was wir tun &rsaquo; <span>Psychologische Unterstützung</span></div>
+    <h2>Psychologische &amp; <em>therapeutische Unterstützung</em></h2>
+  </div>
+  <div class="pg-body fade">
+    <p>Zur Unterstützung tumorkranker Patienten wurde bereits 1999 eine Stelle für eine Diplompsychologin geschaffen, die überwiegend aus Mitteln der Erika-Seeger-Stiftung finanziert wurde.</p>
+    <div class="pull">
+      <p>Mittlerweile arbeiten 1,5 psychologische Fachkräfte sowohl im onkologischen Schwerpunkt als auch auf der Erika-Seeger-Palliativstation eng mit Fachpflegekräften und Musik- und Gestalttherapeuten zusammen, um tumorkranke Patienten und ihre Angehörigen zu unterstützen und ihnen zu helfen, neue Lebenshorizonte zu entdecken.</p>
+    </div>
+    <p>Auch Pflegende werden in ihrer täglichen Arbeit von den Psychologinnen begleitet.</p>
+    <div class="btns" style="margin-top:2rem;"><button class="btn-line" onclick="show('waswirtun')">← Zurück zur Übersicht</button></div>
+  </div>
+</div>
+
+<!-- ═══ FORTBILDUNG ═══ -->
+<div class="page" id="p-fortbild">
+  <div class="pg-header">
+    <div class="crumb">Home &rsaquo; Was wir tun &rsaquo; <span>Fort- und Weiterbildung</span></div>
+    <h2>Fort- und <em>Weiterbildung</em></h2>
+  </div>
+  <div class="pg-body fade">
+    <div class="proj">
+      <div class="proj-num">04</div>
+      <div>
+        <div class="proj-tag">Onkologische Fachweiterbildung</div>
+        <h4>Pflegekräfte gezielt stärken</h4>
+        <p>Onkologische Fachweiterbildung wurde für einige Pflegekräfte unbürokratisch organisiert und finanziert. Sie kommt in der täglichen Pflege Schwestern und Patienten gleichermaßen zugute.</p>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:2rem;"><button class="btn-line" onclick="show('waswirtun')">← Zurück zur Übersicht</button></div>
+  </div>
+</div>
+
+<!-- ═══ GERÄTE ═══ -->
+<div class="page" id="p-geraete">
+  <div class="pg-header">
+    <div class="crumb">Home &rsaquo; Was wir tun &rsaquo; <span>Medizinische Geräte</span></div>
+    <h2>Modernste <em>medizinische Geräte</em></h2>
+  </div>
+  <div class="pg-body fade">
+    <p>Neueste medizinische Geräte sind für eine zielgerichtete und schonende Diagnosefindung, eine erfolgreiche Therapie und die Kontrolle des Behandlungserfolges unerlässlich. Die Stiftung hat die Beschaffung folgender Geräte ermöglicht:</p>
+    <div class="proj" style="margin-top:1.5rem;">
+      <div class="proj-num">01</div>
+      <div><div class="proj-tag">Diagnostik</div><h4>Endo-Sonographiegerät</h4><p>Ermöglicht durch eine hochauflösende Ultraschallsonde kleine Tumore in Bauchspeicheldrüse, Speiseröhre, Magen, Enddarm oder Leber zu erfassen. Gewebeproben können per Feinnadel-Biopsie schmerzfrei entnommen werden.</p></div>
+    </div>
+    <div class="proj">
+      <div class="proj-num">02</div>
+      <div><div class="proj-tag">Diagnostik</div><h4>Ultraschall-Farbdoppler</h4><p>Bessere Ortung von Tumoren und Tochtergeschwülsten im Bauchraum, Brustkorb, Kopf-Hals-Bereich und an den Extremitäten. Das Ausmaß der Tumordurchblutung liefert wichtige Konsequenzen für die Behandlung.</p></div>
+    </div>
+    <div class="proj">
+      <div class="proj-num">03</div>
+      <div><div class="proj-tag">Diagnostik &amp; Therapie</div><h4>Video-Endoskopieeinheit</h4><p>High-Resolution-Endoskope übertragen das Bild bei der Spiegelung innerer Organe auf einen Bildschirm. Endoskopische Eingriffe wie das Abtragen von Polypen oder das Veröden von Tumorgewebe werden dadurch sicherer.</p></div>
+    </div>
+    <div class="proj">
+      <div class="proj-num">04</div>
+      <div><div class="proj-tag">Diagnostik</div><h4>Mother-Baby-Endoskop</h4><p>Ermöglicht über den Zwölffingerdarm sonographischen Einblick in Gallenwege und Bauchspeicheldrüsengang. Kleinste Tumore werden erkannt und direkt therapeutisch angegangen.</p></div>
+    </div>
+    <div class="proj">
+      <div class="proj-num">05</div>
+      <div><div class="proj-tag">Therapie</div><h4>Argon-Plasma-Beamer</h4><p>Tumorgewebe in Bronchien, Speiseröhre, Magen und Darm kann berührungsfrei durch das Endoskop verschorft, innere Blutungen können sicher gestillt werden.</p></div>
+    </div>
+    <div class="proj">
+      <div class="proj-num">06</div>
+      <div><div class="proj-tag">Chirurgie</div><h4>Wasserstrahl-Skalpell</h4><p>Ein feiner Hochdruckwasserstrahl trennt Gewebe, ohne Blutgefäße zu verletzen — besonders bei der Operation von Leber- und Hirntumoren eingesetzt.</p></div>
+    </div>
+    <div class="proj">
+      <div class="proj-num">07</div>
+      <div><div class="proj-tag">Therapie · 2016 erneuert</div><h4>Generator zur Radiofrequenzablation</h4><p>Durch lokale Hitzeanwendung lassen sich Leberzellkarzinome und Lebermetastasen palliativ und kurativ behandeln. 2016 wurde der Generator neu beschafft.</p></div>
+    </div>
+    <div class="btns" style="margin-top:2rem;"><button class="btn-line" onclick="show('waswirtun')">← Zurück zur Übersicht</button></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     HELFEN SIE MIT / SPENDEN
+═══════════════════════════════ -->
+<div class="page" id="p-spenden">
+  <div class="sp-banner">
+    <h2>Nur gelebte Verantwortung<br><em>stiftet Sinn</em></h2>
+    <p>Mit Ihrer Hilfe kann noch mehr geholfen werden. Gerade in Zeiten niedriger Zinsen ist die Stiftung verstärkt auf Ihre Unterstützung angewiesen, da die Erträge aus dem Stiftungsvermögen geringer geworden sind.</p>
+    <p>Wenn Sie durch eine Spende helfen, wird der gespendete Betrag in voller Höhe und zeitnah für Projekte der Stiftung eingesetzt.</p>
+  </div>
+  <div class="sp-grid">
+    <div class="sp-box fade">
+      <h3>Spendenkonto</h3>
+      <p>Die Stiftung ist gemeinnützig im Sinne der Abgabenordnung. Spenden und Zustiftungen sind daher als Sonderausgaben gemäß § 10b Einkommensteuergesetz steuerlich absetzbar.</p>
+      <div style="font-family:'Jost',sans-serif;font-weight:200;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-light);margin-bottom:0.3rem;">Kreissparkasse Reutlingen</div>
+      <span class="iban">DE22 6405 0000 0000 7590 21</span>
+      <span class="bic">BIC: SOLADES1REU</span>
+      <div class="dl-row">
+        <a href="#" class="dl-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Spendenformular (.pdf)
+        </a>
+        <a href="https://get.adobe.com/de/reader/" target="_blank" class="dl-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Adobe Acrobat Reader
+        </a>
+      </div>
+    </div>
+    <div class="sp-box fade">
+      <h3>Kontakt &amp; Anschrift</h3>
+      <p>Bei Fragen zu Ihrer Spende oder Zustiftung wenden Sie sich gerne direkt an uns:</p>
+      <div class="contact-block">
+        <div class="cr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div>Erika-Seeger-Stiftung für Tumorkranke<br>c/o Friedrich Reisser<br>Friedrich-Ebert-Straße 1 · 72762 Reutlingen</div></div>
+        <div class="cr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.38 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.46a16 16 0 0 0 6.29 6.29l.78-.78a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><div>(07121) 93939-0 · Fax (07121) 93939-99</div></div>
+        <div class="cr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><div><a href="mailto:info@erika-seeger-stiftung.de">info@erika-seeger-stiftung.de</a></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     BEDEUTUNG VON STIFTUNGEN
+═══════════════════════════════ -->
+<div class="page" id="p-bedeutung">
+  <div class="pg-header">
+    <div class="crumb">Home &rsaquo; <span>Bedeutung von Stiftungen</span></div>
+    <h2>Die <em>Bedeutung von Stiftungen</em></h2>
+  </div>
+  <div class="pg-body">
+    <div class="fade">
+      <p>In früheren Zeiten wurden Stiftungen meist aus religiösen Motiven als „gute oder milde Werke" errichtet. Nach heutigem Verständnis sind Stiftungen Institutionen unserer Gesellschaft, mit deren Hilfe Bürgerinnen und Bürger im Sinne des Gemeinwohls wirken und Eigenverantwortung übernehmen.</p>
+      <div class="pull"><p>„Stiftungen seien wichtig für die moralische Temperatur einer Gesellschaft."</p><cite>Roman Herzog, früherer Bundespräsident</cite></div>
+      <p>So hat wohl auch Erika Seeger empfunden — und mit warmem Herzen eine Stiftung geschaffen, die weit in die Zukunft wirken sollte.</p>
+      <h3>Steuerliche Vorteile des <em>Spendens und Stiftens</em></h3>
+      <p>Am 21. September 2007 verabschiedete der Bundesrat das „Gesetz zur weiteren Stärkung des bürgerschaftlichen Engagements", das die steuerrechtlichen Rahmenbedingungen erheblich verbessert hat.</p>
+    </div>
+    <div class="tax-g fade">
+      <div class="tax"><div class="tax-type">§ 10b Abs. 1 EStG</div><h4>Spenden</h4><p>Bis zu 20 Prozent des Gesamtbetrags der Einkünfte als Sonderausgaben abziehbar. Übersteigende Beträge in Folgejahren absetzbar.</p></div>
+      <div class="tax"><div class="tax-type">§ 10b Abs. 1a EStG</div><h4>Zustiftungen</h4><p>Bis zu 1 Million Euro im Jahr der Zuwendung und den folgenden neun Jahren abziehbar. Bei Verheirateten steht der Betrag jedem Ehegatten einzeln zu.</p></div>
+      <div class="tax"><div class="tax-type">Testament / Erbvertrag</div><h4>Erbschaften &amp; Vermächtnisse</h4><p>Durch Verfügung von Todes wegen können Vermögenswerte langfristig der Stiftung zugutekommen.</p></div>
+    </div>
+    <div class="fade" style="margin-top:2rem;padding:1.4rem 1.8rem;background:var(--sand);border:1px solid var(--border-mid);max-width:680px;">
+      <p style="font-size:0.85rem;margin:0;max-width:none;">Gerne informieren wir Sie persönlich. Wenden Sie sich an Friedrich Reisser, Friedrich-Ebert-Straße 1, 72762 Reutlingen · Tel. (07121) 93939-0 · <a href="mailto:info@erika-seeger-stiftung.de" style="color:var(--accent);text-decoration:none;">info@erika-seeger-stiftung.de</a></p>
+    </div>
+    <div class="btns fade" style="margin-top:1.5rem;">
+      <button class="btn-fill" onclick="show('spenden')">Jetzt spenden oder zustiften</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     MÖGLICHKEITEN FÜR FÖRDERER
+═══════════════════════════════ -->
+<div class="page" id="p-foerderer">
+  <div class="pg-header">
+    <div class="crumb">Home &rsaquo; <span>Möglichkeiten für Förderer</span></div>
+    <h2>Möglichkeiten für <em>Förderer</em></h2>
+  </div>
+  <div class="pg-body">
+    <p class="fade">Es gibt verschiedene Wege, die Erika-Seeger-Stiftung zu unterstützen — einmalig oder dauerhaft, zu Lebzeiten oder über ein Testament. Jeder Beitrag macht einen Unterschied.</p>
+    <div class="cards-g fade">
+      <div class="card" onclick="show('spenden')">
+        <div class="card-tag">Einmalig oder regelmäßig</div>
+        <h4>Spende</h4>
+        <p>Fließt unmittelbar und vollständig in aktuelle Projekte der Stiftung ein.</p>
+        <span class="card-link">Zum Spendenkonto →</span>
+      </div>
+      <div class="card" onclick="show('bedeutung')">
+        <div class="card-tag">Dauerhaft</div>
+        <h4>Zustiftung</h4>
+        <p>Erhöht das Grundstockvermögen und stärkt die langfristige Leistungskraft der Stiftung.</p>
+        <span class="card-link">Steuerliche Vorteile →</span>
+      </div>
+      <div class="card" onclick="show('bedeutung')">
+        <div class="card-tag">Über das Leben hinaus</div>
+        <h4>Erbschaft &amp; Vermächtnis</h4>
+        <p>Wie Erika Seeger selbst können Sie durch Testament oder Erbvertrag Gutes tun.</p>
+        <span class="card-link">Mehr erfahren →</span>
+      </div>
+    </div>
+    <div class="pull fade" style="margin-top:2.5rem;"><p>Nur gelebte Verantwortung stiftet Sinn. Stifter sind insofern Sinnstifter.</p></div>
+    <div class="btns fade" style="margin-top:1.5rem;">
+      <button class="btn-fill" onclick="show('spenden')">Kontakt &amp; Bankverbindung</button>
+      <button class="btn-line" onclick="show('bedeutung')">Steuerliche Vorteile</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     AKTUELLES / PRESSE
+═══════════════════════════════ -->
+<div class="page" id="p-presse">
+  <div class="pg-header">
+    <div class="crumb">Home &rsaquo; <span>Aktuelles / Presse</span></div>
+    <h2><em>Aktuelles</em> &amp; Presse</h2>
+  </div>
+  <div class="pg-body">
+    <div class="article fade">
+      <div class="art-meta">
+        <span class="art-tag">Wandern nach Brustkrebs · 7. Kooperationsprojekt</span>
+        <span class="art-date">Juli 2016</span>
+      </div>
+      <h3>„Nur die Ruhe — wir sind nicht auf der Flucht"</h3>
+      <p>Bereits zum siebten Mal fand das Kooperationsprojekt „Wandern nach (Brust-) Krebs" statt. Der Deutsche Alpenverein Sektion Reutlingen und das Brustzentrum der Kreisklinik Reutlingen ermöglichen es Frauen nach dieser Krebserkrankung, die wunderbare Erfahrung einer alpinen Bergwanderung zu machen.</p>
+      <p>Am 7. Juli 2016 war es dann soweit: 15 Frauen in zwei Minibussen brachen auf in Richtung Österreich. Das Ziel: St. Christoph am Arlberg und der Aufstieg über den Paul-Bantlin-Weg zur Kaltenberghütte (2.089 m). Dank der erfahrenen Wanderleiterinnen Dorothee Stengel, Dr. Martina Negwer und Erlebnispädagogin Ute Bauer konnten alle den Aufstieg bewältigen.</p>
+      <div class="pull">
+        <p>Am Folgetag wanderte der Großteil der Gruppe auf die Maroiköpfe (2.529 m). Der Aufstieg war sehr anspruchsvoll und erforderte absolute Trittsicherheit. Aber die Aussicht und die Berge, die mit jedem Schritt mehr zum Vorschein kamen, machten die Anstrengung wett.</p>
+      </div>
+      <p>Die alpine Flora zeigte sich in ihrer Vielfalt: Soldanellen, Alpenrosen, blauer Enzian. Das Gipfelkreuz mit der Inschrift „VIELE WEGE FÜHREN ZU GOTT — EINER FÜHRT ÜBER DIE BERGE!" ließ spüren, welche Kraft die Berge verleihen können.</p>
+      <p>Diese Wanderung war für alle Frauen eine tolle Erfahrung. Neben viel Spaß und Lebensfreude konnten wir spüren, wie leistungsfähig unsere Körper nach dieser schweren Erkrankung wieder geworden sind und wie wohltuend die Ruhe und die Klarheit der Berge sind.</p>
+      <div class="pull">
+        <p>Dank der sehr großzügigen finanziellen Unterstützung der Erika-Seeger-Stiftung für Tumorkranke am Steinenbergklinikum blieb die Ausfahrt fast kostenfrei und die Teilnehmerinnen durften unbeschwert wandern und genießen. Dafür möchte die Gruppe ausdrücklich danken!</p>
+      </div>
+      <div class="art-byline">Text: Sibylle Dors und Beate Hirth &nbsp;·&nbsp; Bilder: Beate Hirth</div>
+    </div>
+    <div class="press-note fade">
+      <p>Für Presseanfragen oder um über künftige Veranstaltungen informiert zu werden: <a href="mailto:info@erika-seeger-stiftung.de" style="color:var(--accent);text-decoration:none;">info@erika-seeger-stiftung.de</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="f-logo">Erika-Seeger-Stiftung für Tumorkranke · Reutlingen</div>
+  <div class="f-links">
+    <a href="#">Impressum</a>
+    <a href="#">Datenschutz</a>
+    <a href="#" onclick="show('ziele');return false;">Satzung</a>
+    <a href="#" onclick="show('spenden');return false;">Kontakt</a>
+  </div>
+  <div class="f-copy">© 2025 Erika-Seeger-Stiftung</div>
+</footer>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const t = document.getElementById('p-' + id);
+  if (!t) return;
+  t.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(() => {
+    t.querySelectorAll('.fade').forEach(el => el.classList.add('in'));
+  }, 80);
+  document.getElementById('nl').classList.remove('open');
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, {threshold: 0.08});
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').style.borderBottomColor =
+    window.scrollY > 20 ? 'rgba(30,26,23,0.18)' : 'rgba(30,26,23,0.09)';
+});
+
+document.getElementById('hbg').addEventListener('click', () => {
+  document.getElementById('nl').classList.toggle('open');
+});
+
+document.querySelectorAll('.nav-links > li > a.has-sub').forEach(a => {
+  a.addEventListener('click', function(e) {
+    if (window.innerWidth <= 1000) {
+      e.preventDefault(); e.stopPropagation();
+      this.parentElement.classList.toggle('open');
+    }
+  });
+});
+
+setTimeout(() => {
+  document.querySelectorAll('#p-home .fade').forEach(el => el.classList.add('in'));
+}, 150);
+</script>
+</body>
+</html>
